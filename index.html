@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Marksheet</title>
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+  <h2>Student Marksheet</h2>
+
+
+  <input type="text" id="name" placeholder="Name">
+  <input type="number" id="math"  placeholder="Math">
+  <input type="number" id="eng"  placeholder="English">
+  <input type="number" id="sci"  placeholder="Science">
+
+  <button class="btn btn-primary" onclick="showResult()">Show Result</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+function showResult() {
+  var name = document.getElementById("name").value;
+  var math = Number(document.getElementById("math").value);
+  var eng = Number(document.getElementById("eng").value);
+  var sci = Number(document.getElementById("sci").value);
+
+  var total = math + eng + sci;
+  var per = (total / 300) * 100;
+
+  var grade = "";
+  if (per >= 80) grade = "A";
+  else if (per >= 60) grade = "B";
+  else if (per >= 40) grade = "C";
+  else grade = "Fail";
+
+  document.getElementById("result").innerHTML =
+    "<p>Name: " + name + "</p>" +
+    "<p>Total: " + total + "</p>" +
+    "<p>Percentage: " + per.toFixed(1) + "%</p>" +
+    "<p>Grade: " + grade + "</p>";
+}
+</script>
+
+</body>
+</html>
